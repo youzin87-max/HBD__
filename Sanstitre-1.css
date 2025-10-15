@@ -1,0 +1,29 @@
+@charset "utf-8";
+/* CSS Document */
+h1 {
+    font-size: 70px;
+    font-weight: 700;
+    color:#F50742 ; /* لون ثابت مثل الفقرة */
+    opacity: 0;
+    animation: fadeIn 2s ease 0.5s forwards; /* نفس حركة الفقرة */
+}
+
+p {
+    font-size: 22px;
+    max-width: 600px;
+    line-height: 1.5;
+    color: #F50742;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeIn 2s ease 2s forwards;
+}
+body{
+	background: url("thumb-1920-1356925.png") no-repeat center center/cover;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+

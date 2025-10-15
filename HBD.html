@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HBD Cherry</title>
+	<link href="Sanstitre-1.css" rel="stylesheet" type="text/css" >
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    height: 100vh;
+    background:url("thumb-1920-1356925.png");
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+  }
+
+  /* بتلات ساكورا */
+  .petal {
+    position: absolute;
+    top: -10px;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* العنوان */
+  h1 {
+    position: absolute;
+    top: 50px; /* يخليه فوق */
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 80px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #ff4d6d, #ff80b5, #ffb3c6, #ff4d6d);
+    background-size: 500%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientFlow 6s infinite alternate, fadeSlide 1.5s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translate(-50%, -50px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+
+  /* الفقرة */
+  p {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    text-align: center;
+    max-width: 600px;
+    line-height: 1.5;
+    opacity: 0;
+    animation: fadeIn 2s ease 2.5s forwards;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+</style>
+</head>
+<body>
+
+<h1> HBD Cherry  </h1>
+<p>I wish you a year full of joy, success, and moments that always make your heart smile.
+  May all your dreams, big and small, come true, and may your life be filled with love, peace, and happiness.
+  Happy birthday, and may you always be surrounded by people who love and appreciate you 🌸</p>
+<script>
+ // بتلات الساكورا المتطايرة
+  for (let i = 0; i < 25; i++) {
+    let petal = document.createElement('div');
+    petal.classList.add('petal');
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.animationDuration = (4 + Math.random() * 6) + 's';
+    petal.style.width = petal.style.height = (10 + Math.random() * 15) + 'px';
+    petal.style.background = ['#ffb7c5', '#ffcce1', '#ffd6eb'][Math.floor(Math.random() * 3)];
+    document.body.appendChild(petal);
+  }
+</script>
+
+</body>
+</html>
+
